@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webs By Avi | Premium WordPress Design Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        neon: {
+                            blue: '#00f3ff',
+                            glow: '#00f3ff33',
+                            purple: '#bc13fe',
+                        },
+                        dark: {
+                            900: '#0a0a0f',
+                            800: '#12121a',
+                            700: '#1a1a2e',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 3s ease-in-out infinite',
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'spin-slow': 'spin 20s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotateX(0deg)' },
+                            '50%': { transform: 'translateY(-20px) rotateX(2deg)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: '0.5', transform: 'scale(1)' },
+                            '50%': { opacity: '1', transform: 'scale(1.05)' },
+                        },
+                        'gradient-x': {
+                            '0%, 100%': { 'background-position': '0% 50%' },
+                            '50%': { 'background-position': '100% 50%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0a0f;
+            overflow-x: hidden;
+        }
+        
+        .glass-nav {
+            background: rgba(10, 10, 15, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.5),
+                         0 0 40px rgba(0, 243, 255, 0.3),
+                         0 0 60px rgba(0, 243, 255, 0.1);
+        }
+        
+        .neon-border {
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3),
+                        inset 0 0 20px rgba(0, 243, 255, 0.1);
+        }
+        
+        .laptop-container {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .laptop-3d {
+            transform: rotateY(-15deg) rotateX(10deg);
+            transition: transform 0.5s ease;
+        }
+        
+        .laptop-3d:hover {
+            transform: rotateY(-5deg) rotateX(5deg) scale(1.02);
+        }
+        
+        .screen-glow {
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.1) 0%, transparent 50%);
+            filter: blur(40px);
+        }
+        
+        .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 10s ease-in-out infinite;
+        }
+        
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-shine::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-shine:hover::before {
+            left: 100%;
+        }
+        
+        .wordpress-dashboard {
+            background: linear-gradient(180deg, #1e1e2e 0%, #2d2d44 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .wp-sidebar {
+            background: rgba(0,0,0,0.3);
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .wp-content {
+            background: rgba(255,255,255,0.02);
+        }
+        
+        .chart-bar {
+            background: linear-gradient(180deg, #00f3ff 0%, #0099cc 100%);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="text-white antialiased selection:bg-neon-blue selection:text-black">
+
+    <!-- Ambient Background -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="orb w-96 h-96 bg-neon-blue top-0 left-1/4 animate-pulse-glow"></div>
+        <div class="orb w-64 h-64 bg-neon-purple bottom-0 right-1/4" style="animation-delay: 2s;"></div>
+        <div class="absolute inset-0 grid-pattern opacity-30"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-dark-900/50 to-dark-900"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2 group cursor-pointer">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-neon-blue to-blue-600 flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300 shadow-lg shadow-neon-blue/30">
+                        <span class="text-white font-bold text-xl font-display">W</span>
+                    </div>
+                    <span class="text-2xl font-bold font-display tracking-tight">
+                        Webs By <span class="text-neon-blue neon-text">Avi</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-300 hover:text-neon-blue transition-colors duration-300 text-sm font-medium tracking-wide">Services</a>
+                    <a href="#" class="text-gray-300 hover:text-neon-blue transition-colors duration-300 text-sm font-medium tracking-wide">Work</a>
+                    <a href="#" class="text-gray-300 hover:text-neon-blue transition-colors duration-300 text-sm font-medium tracking-wide">About</a>
+                    <a href="#" class="text-gray-300 hover:text-neon-blue transition-colors duration-300 text-sm font-medium tracking-wide">Blog</a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <button class="btn-shine px-6 py-3 bg-transparent border border-neon-blue text-neon-blue rounded-full font-medium hover:bg-neon-blue hover:text-black transition-all duration-300 shadow-lg shadow-neon-blue/20 hover:shadow-neon-blue/50">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-white p-2" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-nav border-t border-white/5">
+            <div class="px-6 py-4 space-y-4">
+                <a href="#" class="block text-gray-300 hover:text-neon-blue transition-colors">Services</a>
+                <a href="#" class="block text-gray-300 hover:text-neon-blue transition-colors">Work</a>
+                <a href="#" class="block text-gray-300 hover:text-neon-blue transition-colors">About</a>
+                <button class="w-full px-6 py-3 bg-neon-blue text-black rounded-full font-medium mt-4">Get Started</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative z-10 min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                
+                <!-- Left Content -->
+                <div class="space-y-8 text-center lg:text-left animate-fade-in">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm space-x-2 hover:border-neon-blue/50 transition-colors cursor-pointer group">
+                        <span class="w-2 h-2 rounded-full bg-neon-blue animate-pulse"></span>
+                        <span class="text-sm text-gray-300 group-hover:text-white transition-colors">Premium WordPress Development</span>
+                    </div>
+
+                    <h1 class="text-5xl lg:text-7xl font-bold font-display leading-tight">
+                        We Build <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-cyan-400 to-blue-500 animate-gradient-x neon-text">
+                            Digital Excellence
+                        </span>
+                    </h1>
+
+                    <p class="text-lg text-gray-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Transform your online presence with bespoke WordPress solutions. 
+                        High-performance, secure, and stunningly designed websites that convert visitors into customers.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button class="btn-shine px-8 py-4 bg-neon-blue text-black rounded-full font-bold text-lg hover:scale-105 transition-transform duration-300 shadow-xl shadow-neon-blue/30 hover:shadow-neon-blue/50 flex items-center justify-center space-x-2 group">
+                            <span>Start Your Project</span>
+                            <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </button>
+                        
+                        <button class="px-8 py-4 border border-white/20 rounded-full font-medium hover:border-neon-blue hover:text-neon-blue transition-all duration-300 flex items-center justify-center space-x-2 group">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>View Showreel</span>
+                        </button>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div class="pt-8 border-t border-white/10">
+                        <p class="text-sm text-gray-500 mb-4">Trusted by industry leaders</p>
+                        <div class="flex justify-center lg:justify-start space-x-8 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                            <div class="h-8 w-24 bg-white/20 rounded mask-image-gradient"></div>
+                            <div class="h-8 w-24 bg-white/20 rounded"></div>
+                            <div class="h-8 w-24 bg-white/20 rounded"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content - 3D Laptop -->
+                <div class="relative laptop-container h-[500px] lg:h-[600px] flex items-center justify-center">
+                    <!-- Glow Effect Behind -->
+                    <div class="absolute inset-0 screen-glow rounded-full scale-150"></div>
+                    
+                    <!-- Floating Laptop -->
+                    <div class="relative laptop-3d animate-float w-full max-w-2xl">
+                        <!-- Laptop Base -->
+                        <div class="relative mx-auto" style="max-width: 600px;">
+                            <!-- Screen -->
+                            <div class="relative bg-dark-800 rounded-t-2xl p-3 border-t border-l border-r border-white/10 shadow-2xl">
+                                <!-- Screen Bezel -->
+                                <div class="bg-black rounded-xl overflow-hidden border border-white/5 relative aspect-[16/10]">
+                                    <!-- WordPress Dashboard Mock -->
+                                    <div class="wordpress-dashboard w-full h-full flex text-xs">
+                                        <!-- Sidebar -->
+                                        <div class="wp-sidebar w-16 flex-shrink-0 flex flex-col items-center py-4 space-y-4">
+                                            <div class="w-8 h-8 rounded bg-white/10"></div>
+                                            <div class="w-6 h-6 rounded bg-neon-blue/20"></div>
+                                            <div class="w-6 h-6 rounded bg-white/5"></div>
+                                            <div class="w-6 h-6 rounded bg-white/5"></div>
+                                            <div class="w-6 h-6 rounded bg-white/5"></div>
+                                        </div>
+                                        
+                                        <!-- Main Content -->
+                                        <div class="flex-1 flex flex-col">
+                                            <!-- Top Bar -->
+                                            <div class="h-10 border-b border-white/5 flex items-center px-4 justify-between">
+                                                <div class="flex space-x-2">
+                                                    <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+                                                    <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+                                                    <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+                                                </div>
+                                                <div class="w-32 h-2 rounded-full bg-white/10"></div>
+                                            </div>
+                                            
+                                            <!-- Dashboard Content -->
+                                            <div class="flex-1 p-4 space-y-3 overflow-hidden">
+                                                <div class="flex justify-between items-center mb-4">
+                                                    <div class="w-32 h-4 rounded bg-white/10"></div>
+                                                    <div class="w-20 h-6 rounded bg-neon-blue/20 border border-neon-blue/30"></div>
+                                                </div>
+                                                
+                                                <!-- Stats Cards -->
+                                                <div class="grid grid-cols-3 gap-3 mb-4">
+                                                    <div class="bg-white/5 rounded-lg p-3 border border-white/5">
+                                                        <div class="w-8 h-8 rounded-full bg-neon-blue/20 mb-2"></div>
+                                                        <div class="w-16 h-3 rounded bg-white/20 mb-1"></div>
+                                                        <div class="w-12 h-2 rounded bg-white/10"></div>
+                                                    </div>
+                                                    <div class="bg-white/5 rounded-lg p-3 border border-white/5">
+                                                        <div class="w-8 h-8 rounded-full bg-purple-500/20 mb-2"></div>
+                                                        <div class="w-16 h-3 rounded bg-white/20 mb-1"></div>
+                                                        <div class="w-12 h-2 rounded bg-white/10"></div>
+                                                    </div>
+                                                    <div class="bg-white/5 rounded-lg p-3 border border-white/5">
+                                                        <div class="w-8 h-8 rounded-full bg-green-500/20 mb-2"></div>
+                                                        <div class="w-16 h-3 rounded bg-white/20 mb-1"></div>
+                                                        <div class="w-12 h-2 rounded bg-white/10"></div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <!-- Chart Area -->
+                                                <div class="bg-white/5 rounded-lg p-4 border border-white/5 h-32 flex items-end justify-between space-x-2">
+                                                    <div class="chart-bar w-full rounded-t" style="height: 40%"></div>
+                                                    <div class="chart-bar w-full rounded-t" style="height: 70%"></div>
+                                                    <div class="chart-bar w-full rounded-t" style="height: 50%"></div>
+                                                    <div class="chart-bar w-full rounded-t" style="height: 90%"></div>
+                                                    <div class="chart-bar w-full rounded-t" style="height: 60%"></div>
+                                                    <div class="chart-bar w-full rounded-t" style="height: 80%"></div>
+                                                    <div class="w-full bg-white/10 rounded-t" style="height: 45%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Screen Reflection -->
+                                    <div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none"></div>
+                                </div>
+                                
+                                <!-- Camera -->
+                                <div class="absolute top-4 left-1/2 transform -translate-x-1/2 w-2 h-2 rounded-full bg-gray-700 border border-gray-600"></div>
+                            </div>
+                            
+                            <!-- Keyboard Base -->
+                            <div class="relative h-4 bg-gradient-to-b from-gray-800 to-gray-900 rounded-b-xl border-b border-l border-r border-white/10 shadow-2xl">
+                                <div class="absolute inset-x-4 top-0 h-1 bg-black/50 rounded-b-sm"></div>
+                                <!-- Trackpad hint -->
+                                <div class="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-white/5 rounded-full"></div>
+                            </div>
+                            
+                            <!-- Shadow -->
+                            <div class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 w-3/4 h-8 bg-black/50 blur-xl rounded-full"></div>
+                        </div>
+
+                        <!-- Floating Elements -->
+                        <div class="absolute -top-10 -right-10 w-20 h-20 bg-neon-blue/20 rounded-full blur-xl animate-pulse"></div>
+                        <div class="absolute -bottom-5 -left-10 w-16 h-16 bg-purple-500/20 rounded-full blur-xl animate-pulse" style="animation-delay: 1s;"></div>
+                        
+                        <!-- Code Snippets Floating -->
+                        <div class="absolute top-10 -left-20 bg-dark-800/90 border border-white/10 rounded-lg p-3 text-xs font-mono text-neon-blue transform -rotate-6 shadow-xl backdrop-blur-sm animate-float" style="animation-delay: 0.5s;">
+                            &lt;div class="hero"&gt;
+                        </div>
+                        
+                        <div class="absolute bottom-20 -right-16 bg-dark-800/90 border border-white/10 rounded-lg p-3 text-xs font-mono text-purple-400 transform rotate-6 shadow-xl backdrop-blur-sm animate-float" style="animation-delay: 1.5s;">
+                            .wp-custom {}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="w-6 h-10 border-2 border-white/20 rounded-full flex justify-center p-2">
+                <div class="w-1 h-2 bg-neon-blue rounded-full animate-pulse"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Decorative Bottom Gradient -->
+    <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-dark-900 to-transparent pointer-events-none"></div>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+                navbar.classList.add('bg-dark-900/90');
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.classList.remove('bg-dark-900/90');
+            }
+        });
+
+        // 3D Mouse follow effect for laptop
+        document.addEventListener('mousemove', (e) => {
+            const laptop = document.querySelector('.laptop-3d');
+            if (laptop && window.innerWidth > 1024) {
+                const x = (window.innerWidth / 2 - e.pageX) / 50;
+                const y = (window.innerHeight / 2 - e.pageY) / 50;
+                laptop.style.transform = `rotateY(${-15 + x}deg) rotateX(${10 + y}deg)`;
+            }
+        });
+    </script>
+</body>
+</html>
